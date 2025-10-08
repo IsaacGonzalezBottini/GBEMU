@@ -50,6 +50,7 @@ void graph_stop_window() {
 
 
 void graph_put_pixel(int x, int y, uint32_t c) {
+    if (x < 160 && y < 144)
     pixels[y * 160 + x] = c;
 }
 void graph_put_pixel_grey(int x, int y, uint8_t grey) {
@@ -78,13 +79,31 @@ void start_inputs() {
 void stop_inputs() {
 
 }
-void handle_inputs(inputs_t *inupts) {
+void handle_inputs(inputs_t *inputs) {
     SDL_Event event;
 
     while (SDL_PollEvent(&event))
     {
         if (event.type == SDL_QUIT)
             quit = true;
+        if (event.type == SDL_KEYDOWN) {
+
+            switch (event.key.keysym.sym)
+            {
+            case SDLK_RETURN:
+                inputs->start = true;
+                break;
+            case SDLK_ESCAPE:
+                exit(0);
+                break;
+            
+            default:
+                break;
+            }
+            
+
+
+        }
     }
     
 }

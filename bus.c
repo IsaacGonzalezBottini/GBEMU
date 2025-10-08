@@ -32,12 +32,13 @@ uint16_t bus_read_16(bus_t *bus, uint16_t addr)
     uint8_t hb = bus_read(bus, addr + 1);
     return lb + (hb << 8);
 }
-
+static int gbl;
 void bus_write(bus_t *bus, uint16_t addr, uint8_t value) {
 
     if (addr == DIV_ADDR) bus->io[4] = 0; // DIV reset
     if (addr == DMA_ADDR) bus->dma_transfert = true;
 
+    if (addr >= 0x8000 && addr <= 0x9FFF) printf("wrinting in vram %04X %d\n", gbl_test, gbl++);
     if (addr >= 0x8000 && addr <= 0x9FFF) bus->vram[addr - 0x8000] = value;
     if (addr >= 0xA000 && addr <= 0xBFFF) bus->cart.sram[addr - 0xA000] = value;
     if (addr >= 0xC000 && addr <= 0xDFFF) bus->wram[addr - 0XC000] = value;

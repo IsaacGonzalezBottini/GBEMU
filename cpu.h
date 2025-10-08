@@ -26,6 +26,8 @@
     #define GET_BIT(value, bit) (((value) >> (bit)) & 1)
 
 
+    extern int gbl_test;
+
     typedef struct cpu_t {
 
         union {

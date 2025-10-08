@@ -21,6 +21,7 @@ void graph_render();
 
 
 void draw_tile(bus_t *bus, int x, int y, int tile);
+void draw_total_line(bus_t *bus, uint8_t line);
 void debug_tiles(bus_t *bus, int nb);
 void draw_vram(bus_t *bus);
 

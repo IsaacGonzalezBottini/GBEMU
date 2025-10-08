@@ -41,9 +41,10 @@ void execute(cpu_t *cpu, bus_t *bus) {
     //if (cpu->PC >= 0x8000) exit(0);
     //printf("pc: %04X  ", cpu->PC);
     //printf("%04X  ", cpu->PC);
+    gbl_test = cpu->PC;
     uint8_t code = bus_read(bus, cpu->PC++);
-    //printf("0x%02X hl:%04X de:%04X\n", code, cpu->HL, cpu->DE);
-    if (code == 0xFF) exit(0);
+    //printf("0x%02X hl:%04X de:%04X a:%02X\n", code, cpu->HL, cpu->DE, cpu->A);
+   // if (cpu->PC == 0x6523) exit(0);
     //if (cpu->PC == 0x33) {
     //    printf("hl: %04X\n", cpu->HL);
     //    exit(0);
@@ -696,6 +697,7 @@ uint8_t cp_d8(cpu_t *cpu, bus_t *bus, size_t r1, size_t r2)
 {
     uint8_t vald8 = bus_read(bus, cpu->PC++);
     uint8_t rslt = cpu->A - vald8;
+
     
     RESET_FLAG();
 
@@ -770,23 +772,50 @@ uint8_t jp_c_a16(cpu_t *cpu, bus_t *bus, size_t r1, size_t r2)
 {
 
     uint16_t a16 = bus_read_16(bus, cpu->PC); cpu->PC += 2;
-    if (cpu->F & FLAG_C && r1 == 1) cpu->PC = a16;
-    else if (!(cpu->F & FLAG_C) && r1 == 0) cpu->PC = a16;
-    else {
+    
+    if (cpu->F & FLAG_C) {
         return 12;
+        cpu->PC = a16;
+    } else {
+        return 16;
     }
-    return 16;
+}
+
+uint8_t jp_nc_a16(cpu_t *cpu, bus_t *bus, size_t r1, size_t r2)
+{
+
+    uint16_t a16 = bus_read_16(bus, cpu->PC); cpu->PC += 2;
+    
+    if (cpu->F & FLAG_C == 0) {
+        return 12;
+        cpu->PC = a16;
+    } else {
+        return 16;
+    }
 }
 
 uint8_t jp_z_a16(cpu_t *cpu, bus_t *bus, size_t r1, size_t r2)
 {
     uint16_t a16 = bus_read_16(bus, cpu->PC); cpu->PC += 2;
-    if (cpu->F & FLAG_Z && r1 == 1) cpu->PC = a16;
-    else if (!(cpu->F & FLAG_Z) && r1 == 0) cpu->PC = a16;
-    else {
+
+    if (cpu->F & FLAG_Z) {
         return 12;
+        cpu->PC = a16;
+    } else {
+        return 16;
     }
-    return 16;
+}
+
+uint8_t jp_nz_a16(cpu_t *cpu, bus_t *bus, size_t r1, size_t r2)
+{
+    uint16_t a16 = bus_read_16(bus, cpu->PC); cpu->PC += 2;
+    
+    if (cpu->F & FLAG_Z == 0) {
+        return 12;
+        cpu->PC = a16;
+    } else {
+        return 16;
+    }
 }
 
 uint8_t jp_phl(cpu_t *cpu, bus_t *bus, size_t r1, size_t r2)
@@ -807,7 +836,12 @@ uint8_t call_a16(cpu_t *cpu, bus_t *bus, size_t r1, size_t r2)
 
 uint8_t ret(cpu_t *cpu, bus_t *bus, size_t r1, size_t r2)
 {
+    uint16_t old = cpu->PC - 1;
     cpu->PC = pop_stack(cpu, bus);
+    if (old == 0x6523) {
+        //printf("pcpcpcpc: %04X\n", cpu->PC);
+        //exit(0);
+    }
     return 16;
 
 }

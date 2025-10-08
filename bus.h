@@ -20,6 +20,9 @@
 
     #include "io_regs.h"
 
+    extern  int gbl_test;
+
+
 
     typedef struct bus {
         cart_t           cart;

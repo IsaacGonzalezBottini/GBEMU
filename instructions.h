@@ -122,7 +122,9 @@ uint8_t jr_nz_r8(cpu_t *cpu, bus_t *bus, size_t r1, size_t r2);
 
 uint8_t jp_a16(cpu_t *cpu, bus_t *bus, size_t r1, size_t r2);
 uint8_t jp_c_a16(cpu_t *cpu, bus_t *bus, size_t r1, size_t r2);
+uint8_t jp_nc_a16(cpu_t *cpu, bus_t *bus, size_t r1, size_t r2);
 uint8_t jp_z_a16(cpu_t *cpu, bus_t *bus, size_t r1, size_t r2);
+uint8_t jp_nz_a16(cpu_t *cpu, bus_t *bus, size_t r1, size_t r2);
 uint8_t jp_phl(cpu_t *cpu, bus_t *bus, size_t r1, size_t r2);
 
 uint8_t call_a16(cpu_t *cpu, bus_t *bus, size_t r1, size_t r2);
@@ -391,7 +393,7 @@ static const instructions_t instructions[256] = {
     {0xBF, cp_r, REG_A, 0},
     {0xC0, ret_nz, 0, 0},
     {0xC1, pop_rr, REG_BC, 0},
-    {0xC2, jp_z_a16, 0, 0},
+    {0xC2, jp_nz_a16, 0, 0},
     {0xC3, jp_a16, 0, 0},
     {0xC4, call_nz_a16, 0, 0},
     {0xC5, push_rr, REG_BC, 0},
@@ -399,7 +401,7 @@ static const instructions_t instructions[256] = {
     {0xC7, rst, 0x00, 0},
     {0xC8, ret_z, 0, 0},
     {0xC9, ret, 0, 0},
-    {0xCA, jp_z_a16, 1, 0},
+    {0xCA, jp_z_a16, 0, 0},
     {0xCB, prefix_cb, 0, 0},
     {0xCC, call_z_a16, 0, 0},
     {0xCD, call_a16, 0, 0},
@@ -415,7 +417,7 @@ static const instructions_t instructions[256] = {
     {0xD7, rst, 0x10, 0},
     {0xD8, ret_c, 0, 0},
     {0xD9, reti, 0, 0},
-    {0xDA, jp_c_a16, 1, 0},
+    {0xDA, jp_nc_a16, 0, 0},
     {0xDB, NULL, 1, 0},
     {0xDC, call_c_a16, 0, 0},
     {0xDD, NULL, 0, 0},
